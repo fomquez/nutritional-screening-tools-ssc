@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLIM Criteria and Nutritional Screening Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F1EA;
+    --bg-2:#EBE6DA;
+    --ink:#0F2A24;
+    --ink-2:#274D45;
+    --muted:#6B7E78;
+    --line:#D4CDBE;
+    --accent:#C9512B;
+    --accent-soft:#E89B7A;
+    --gold:#B89253;
+    --teal:#2C6E63;
+    --teal-soft:#A4C5BD;
+    --paper:#FBF8F1;
+    --shadow: 0 1px 0 rgba(15,42,36,.04), 0 12px 32px -16px rgba(15,42,36,.18);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-weight:400;
+    font-feature-settings:'ss01','cv11';
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.6;mix-blend-mode:multiply;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+  .hero{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--teal);font-weight:600;
+    padding:6px 12px;
+    border:1px solid var(--teal-soft);
+    border-radius:100px;
+    background:rgba(164,197,189,.18);
+  }
+  .eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-variation-settings:'opsz' 144,'SOFT' 50;
+    font-size:clamp(38px,7vw,68px);
+    line-height:1;
+    letter-spacing:-.02em;
+    margin:24px 0 20px;
+    color:var(--ink);
+  }
+  h1 em{
+    font-style:italic;
+    font-variation-settings:'opsz' 144,'SOFT' 100;
+    color:var(--accent);
+    font-weight:300;
+  }
+
+  .lede{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-size:clamp(17px,2.2vw,21px);
+    line-height:1.5;
+    color:var(--ink-2);
+    max-width:680px;
+    margin-bottom:28px;
+  }
+
+  section{padding:64px 0;border-bottom:1px solid var(--line);position:relative}
+  section:last-of-type{border-bottom:none}
+
+  .sec-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.2em;
+    color:var(--accent);font-weight:600;
+    margin-bottom:14px;display:block;
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-variation-settings:'opsz' 144;
+    font-size:clamp(28px,4.5vw,42px);
+    line-height:1.05;
+    letter-spacing:-.015em;
+    margin-bottom:18px;
+    color:var(--ink);
+  }
+  h2 em{font-style:italic;color:var(--teal);font-weight:300}
+
+  h3{
+    font-family:'Inter Tight',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:.02em;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+
+  p{color:var(--ink-2);margin-bottom:14px;font-size:15.5px}
+  p.intro{font-size:17px;color:var(--ink);max-width:680px;margin-bottom:32px}
+  .small{font-size:13.5px;color:var(--muted)}
+
+  .glim-flow{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:32px 24px;
+    margin:32px 0;
+    box-shadow:var(--shadow);
+  }
+  .step{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:18px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .step:last-child{border:none;padding-bottom:0}
+  .step:first-child{padding-top:0}
+  .step-num{
+    flex-shrink:0;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--ink);color:var(--bg);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:2px;
+  }
+  .step-num.accent{background:var(--accent)}
+  .step-num.teal{background:var(--teal)}
+  .step h3{font-family:'Fraunces',serif;font-size:20px;font-weight:500;margin-bottom:6px;font-variation-settings:'opsz' 144}
+  .step p{font-size:14.5px;margin:0}
+
+  .criteria-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin:28px 0;
+  }
+  @media (max-width:640px){.criteria-grid{grid-template-columns:1fr}}
+
+  .crit-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .crit-card::before{
+    content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+    background:var(--accent);
+  }
+  .crit-card.etio::before{background:var(--teal)}
+  .crit-card .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:10px;
+  }
+  .crit-card.etio .label{color:var(--teal)}
+  .crit-card h4{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:18px;
+    margin-bottom:6px;
+    font-variation-settings:'opsz' 144;
+  }
+  .crit-card ul{list-style:none;padding:0;margin-top:10px}
+  .crit-card li{
+    font-size:13.5px;color:var(--ink-2);
+    padding:10px 0;
+    border-top:1px dotted var(--line);
+  }
+  .crit-card li:first-child{border-top:none}
+  .crit-card li b{color:var(--ink);font-weight:600;display:block;margin-bottom:4px;font-size:14px}
+  .crit-card li .v{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);line-height:1.5}
+  .crit-card.etio li .v{color:var(--teal)}
+
+  .rule{
+    background:var(--ink);
+    color:var(--bg);
+    padding:22px 24px;
+    border-radius:4px;
+    margin:28px 0;
+    font-family:'Fraunces',serif;
+    font-size:18px;font-weight:300;
+    font-variation-settings:'opsz' 144;
+    line-height:1.4;
+    position:relative;
+  }
+  .rule strong{
+    color:var(--accent-soft);
+    font-weight:500;
+    font-style:italic;
+  }
+  .rule::before{
+    content:'';position:absolute;top:-1px;left:24px;right:24px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  }
+
+  .tbl-wrap{
+    margin:24px 0;
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    background:var(--paper);
+  }
+  .tbl-head{
+    background:var(--ink);
+    color:var(--bg);
+    padding:14px 18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+    min-width:480px;
+  }
+  th,td{
+    padding:12px 14px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    background:var(--bg-2);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);font-weight:600;
+  }
+  th:first-child,td:first-child{
+    font-family:'Fraunces',serif;font-weight:500;font-size:14px;
+    background:var(--paper);
+  }
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px}
+  td.num{color:var(--ink)}
+  td.num .pts{color:var(--muted);font-weight:400;font-size:11px;display:block;margin-top:2px}
+
+  .tool{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:28px 24px;
+    margin:24px 0;
+    position:relative;
+  }
+  .tool-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:16px;flex-wrap:wrap;
+    margin-bottom:18px;
+    padding-bottom:18px;
+    border-bottom:1px dashed var(--line);
+  }
+  .tool-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:36px;line-height:1;
+    color:var(--accent);
+    font-weight:400;
+    letter-spacing:-.04em;
+  }
+  .tool-name{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    font-weight:500;
+    font-variation-settings:'opsz' 144;
+    margin-bottom:2px;
+  }
+  .tool-sub{
+    font-size:13px;color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.06em;
+  }
+  .tool-formula{
+    background:var(--bg);
+    border:1px dashed var(--line);
+    padding:14px 18px;
+    border-radius:4px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--ink);
+    margin:14px 0;
+    overflow-x:auto;
+    line-height:1.6;
+  }
+  .tool-formula b{color:var(--accent);font-weight:600}
+  .label-line{
+    display:block;
+    font-family:'Inter Tight',sans-serif;
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  .interp-block{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px dashed var(--line);
+  }
+  .tool-cuts{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
+  }
+  .cut{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    padding:6px 12px;
+    border-radius:100px;
+    background:var(--bg-2);
+    color:var(--ink-2);
+    border:1px solid var(--line);
+    font-weight:600;
+  }
+  .cut.danger{background:rgba(201,81,43,.08);color:var(--accent);border-color:var(--accent-soft)}
+  .cut.warn{background:rgba(184,146,83,.12);color:var(--gold);border-color:rgba(184,146,83,.4)}
+  .cut.ok{background:rgba(44,110,99,.08);color:var(--teal);border-color:var(--teal-soft)}
+
+  .params-list{
+    list-style:none;padding:0;margin:14px 0;
+  }
+  .params-list li{
+    padding:12px 0;
+    border-bottom:1px dotted var(--line);
+    font-size:14px;
+    color:var(--ink-2);
+  }
+  .params-list li:last-child{border:none}
+  .params-list li b{color:var(--ink);font-weight:500;display:block;font-family:'Fraunces',serif;font-size:15px;margin-bottom:4px;font-variation-settings:'opsz' 144}
+
+  .mna-question{
+    border-left:2px solid var(--accent-soft);
+    padding:12px 0 12px 18px;
+    margin-bottom:14px;
+  }
+  .mna-question .q-head{
+    font-family:'Fraunces',serif;
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink);
+    margin-bottom:10px;
+    font-variation-settings:'opsz' 144;
+    line-height:1.4;
+  }
+  .mna-question .q-letter{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--accent);
+    font-weight:600;
+    background:rgba(201,81,43,.1);
+    padding:3px 9px;
+    border-radius:100px;
+    margin-right:10px;
+    letter-spacing:.08em;
+    display:inline-block;
+  }
+  .mna-question ul{
+    list-style:none;padding:0;
+    font-size:13.5px;
+    color:var(--ink-2);
+  }
+  .mna-question ul li{
+    padding:4px 0;
+    display:flex;
+    gap:12px;
+  }
+  .mna-question ul li .pt{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--accent);
+    font-weight:600;
+    flex-shrink:0;
+    min-width:24px;
+  }
+
+  footer{
+    padding:48px 0 64px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  footer .refs strong{color:var(--ink);font-weight:600;font-family:'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:14px;font-size:11px}
+  footer .refs p{font-size:11.5px;color:var(--ink-2);margin-bottom:8px;font-family:'JetBrains Mono',monospace;line-height:1.6}
+  footer .refs em{font-style:italic;color:var(--ink)}
+
+  .anchor-nav{
+    position:sticky;top:0;
+    background:rgba(244,241,234,.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    z-index:10;
+    padding:12px 0;
+    margin-top:-1px;
+  }
+  .anchor-nav .wrap{
+    display:flex;gap:18px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .anchor-nav .wrap::-webkit-scrollbar{display:none}
+  .anchor-nav a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;
+    white-space:nowrap;
+    padding:4px 0;
+    border-bottom:1px solid transparent;
+    transition:all .2s;
+  }
+  .anchor-nav a:hover{color:var(--accent);border-color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Clinical guide · Nutritional screening</span>
+    <h1><em>GLIM</em> criteria<br>and screening tools</h1>
+    <p class="lede">A reference guide on the diagnosis of malnutrition according to the <strong>GLIM</strong> consensus and the four screening tools most widely used in clinical practice: <strong>MNA-SF</strong>, <strong>PNI</strong>, <strong>GNRI</strong>, and <strong>CONUT</strong>.</p>
+  </div>
+</header>
+
+<nav class="anchor-nav">
+  <div class="wrap">
+    <a href="#glim">01 · GLIM</a>
+    <a href="#mna">02 · MNA-SF</a>
+    <a href="#pni">03 · PNI</a>
+    <a href="#gnri">04 · GNRI</a>
+    <a href="#conut">05 · CONUT</a>
+    <a href="#compare">06 · Comparison</a>
+  </div>
+</nav>
+
+<section id="glim">
+  <div class="wrap">
+    <span class="sec-num">01 — Diagnostic framework</span>
+    <h2>The <em>GLIM</em> criteria</h2>
+    <p class="intro">The <strong>GLIM</strong> consensus (<em>Global Leadership Initiative on Malnutrition</em>, 2018) provides a unified scheme to diagnose malnutrition in adults across any clinical setting. It brings together the leading global clinical nutrition societies: ASPEN, ESPEN, FELANPE and PENSA.</p>
+
+    <h3 style="margin-top:8px">The three-step process</h3>
+    <div class="glim-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Risk screening</h3>
+          <p>Application of any validated screening tool (MNA-SF, NRS-2002, MUST, CONUT…) to identify patients <em>at risk</em> of malnutrition. Only if screening is positive does the process advance to the next step.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num accent">2</div>
+        <div>
+          <h3>Diagnosis</h3>
+          <p>To diagnose malnutrition, the presence of <strong>at least one phenotypic criterion</strong> and <strong>at least one etiologic criterion</strong> is required.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num teal">3</div>
+        <div>
+          <h3>Severity grading</h3>
+          <p>Severity is graded as <strong>Stage 1 (moderate)</strong> or <strong>Stage 2 (severe)</strong> based exclusively on the phenotypic criteria.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px">GLIM diagnostic criteria</h3>
+    <div class="criteria-grid">
+      <div class="crit-card">
+        <div class="label">Phenotypic · ≥1 required</div>
+        <h4>Clinical manifestation of the deficit</h4>
+        <ul>
+          <li>
+            <b>Involuntary weight loss</b>
+            <span class="v">&gt;5% within 6 months<br>&gt;10% beyond 6 months</span>
+          </li>
+          <li>
+            <b>Low body mass index</b>
+            <span class="v">&lt;20 if age &lt;70y<br>&lt;22 if age ≥70y</span>
+          </li>
+          <li>
+            <b>Reduced muscle mass</b>
+            <span class="v">DXA · BIA · CT · MRI<br>calf or arm circumference</span>
+          </li>
+        </ul>
+      </div>
+      <div class="crit-card etio">
+        <div class="label">Etiologic · ≥1 required</div>
+        <h4>Underlying causal mechanism</h4>
+        <ul>
+          <li>
+            <b>Reduced food intake or assimilation</b>
+            <span class="v">≤50% of requirements &gt;1 wk<br>any reduction &gt;2 wks<br>chronic malabsorption</span>
+          </li>
+          <li>
+            <b>Inflammation or disease burden</b>
+            <span class="v">acute: trauma, sepsis, burns<br>chronic: cancer, COPD, HF, CKD, RA</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule">
+      GLIM diagnosis = <strong>1 phenotypic criterion</strong> + <strong>1 etiologic criterion</strong>. Without that combination, there is no malnutrition under GLIM.
+    </div>
+
+    <h3 style="margin-top:32px">Severity grading</h3>
+    <div class="tbl-wrap">
+      <div class="tbl-head">Thresholds based on the phenotypic criterion met</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Phenotypic criterion</th>
+              <th>Stage 1 · Moderate</th>
+              <th>Stage 2 · Severe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Weight loss (%)</td>
+              <td class="num">5–10% within 6 mo<br>10–20% beyond 6 mo</td>
+              <td class="num">&gt;10% within 6 mo<br>&gt;20% beyond 6 mo</td>
+            </tr>
+            <tr>
+              <td>Low BMI (kg/m²)</td>
+              <td class="num">&lt;20 if &lt;70y<br>&lt;22 if ≥70y</td>
+              <td class="num">&lt;18.5 if &lt;70y<br>&lt;20 if ≥70y</td>
+            </tr>
+            <tr>
+              <td>Reduced muscle mass</td>
+              <td class="num">Mild to moderate deficit</td>
+              <td class="num">Severe deficit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px">Etiology-based classification</h3>
+    <p>Once malnutrition is diagnosed, GLIM recommends classifying it into one of these four categories to guide intervention:</p>
+    <ul class="params-list">
+      <li><b>Malnutrition related to chronic disease with inflammation</b>Cancer, COPD, heart failure, chronic kidney disease, rheumatoid arthritis, and other diseases with chronic or recurrent inflammation.</li>
+      <li><b>Malnutrition related to chronic disease without perceived inflammation</b>Chronic conditions without significant systemic inflammatory component.</li>
+      <li><b>Malnutrition related to acute disease or injury with severe inflammation</b>Major sepsis, burns, polytrauma, closed head injury.</li>
+      <li><b>Malnutrition related to starvation</b>Hunger or food shortage due to socioeconomic or environmental factors.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mna">
+  <div class="wrap">
+    <span class="sec-num">02 — Clinical questionnaire</span>
+    <h2>MNA-SF <em>· Mini Nutritional Assessment Short-Form</em></h2>
+    <p class="intro">A 6-item screening tool developed by Rubenstein and Vellas (2001) for the geriatric population. <strong>It does not require laboratory tests</strong>: it is based on history, weight, height, and mobility. It is the screening tool recommended by <strong>ESPEN</strong> and by the French <strong>PNNS</strong> for adults aged 65–70 and older.</p>
+
+    <div class="tool">
+      <div class="tool-head">
+        <div>
+          <div class="tool-name">Questionnaire structure</div>
+          <div class="tool-sub">6 questions · score 0–14</div>
+        </div>
+        <div class="tool-tag">14</div>
+      </div>
+
+      <div class="mna-question">
+        <div class="q-head"><span class="q-letter">A</span>Has food intake declined over the past 3 months due to loss of appetite, digestive problems, chewing or swallowing difficulties?</div>
+        <ul>
+          <li><span class="pt">0 ·</span> Severe decrease in food intake</li>
+          <li><span class="pt">1 ·</span> Moderate decrease in food intake</li>
+          <li><span class="pt">2 ·</span> No decrease in food intake</li>
+        </ul>
+      </div>
+
+      <div class="mna-question">
+        <div class="q-head"><span class="q-letter">B</span>Weight loss during the last 3 months</div>
+        <ul>
+          <li><span class="pt">0 ·</span> Weight loss greater than 3 kg</li>
+          <li><span class="pt">1 ·</span> Does not know</li>
+          <li><span class="pt">2 ·</span> Weight loss between 1 and 3 kg</li>
+          <li><span class="pt">3 ·</span> No weight loss</li>
+        </ul>
+      </div>
+
+      <div class="mna-question">
+        <div class="q-head"><span class="q-letter">C</span>Mobility</div>
+        <ul>
+          <li><span class="pt">0 ·</span> Bed or chair bound</li>
+          <li><span class="pt">1 ·</span> Able to get out of bed/chair but does not go out</li>
+          <li><span class="pt">2 ·</span> Goes out</li>
+        </ul>
+      </div>
+
+      <div class="mna-question">
+        <div class="q-head"><span class="q-letter">D</span>Has the patient suffered psychological stress or acute disease in the past 3 months?</div>
+        <ul>
+          <li><span class="pt">0 ·</span> Yes</li>
+          <li><span class="pt">2 ·</span> No</li>
+        </ul>
+      </div>
+
+      <div class="mna-question">
+        <div class="q-head"><span class="q-letter">E</span>Neuropsychological problems</div>
+        <ul>
+          <li><span class="pt">0 ·</span> Severe dementia or depression</li>
+          <li><span class="pt">1 ·</span> Mild dementia</li>
+          <li><span class="pt">2 ·</span> No psychological problems</li>
+        </ul>
+      </div>
+
+      <div class="mna-question">
+        <div class="q-head"><span class="q-letter">F1</span>Body Mass Index — BMI = weight (kg) / height (m)²</div>
+        <ul>
+          <li><span class="pt">0 ·</span> BMI &lt;19</li>
+          <li><span class="pt">1 ·</span> 19 ≤ BMI &lt;21</li>
+          <li><span class="pt">2 ·</span> 21 ≤ BMI &lt;23</li>
+          <li><span class="pt">3 ·</span> BMI ≥23</li>
+        </ul>
+        <p class="small" style="margin-top:8px"><em>If BMI is not available, replace with F2.</em></p>
+      </div>
+
+      <div class="mna-question">
+        <div class="q-head"><span class="q-letter">F2</span>Calf circumference (CC in cm)</div>
+        <ul>
+          <li><span class="pt">0 ·</span> CC &lt;31</li>
+          <li><span class="pt">3 ·</span> CC ≥31</li>
+        </ul>
+      </div>
+
+      <div class="interp-block">
+        <span class="label-line">Interpretation · Maximum score 14</span>
+        <div class="tool-cuts">
+          <span class="cut ok">12–14 · Normal nutritional status</span>
+          <span class="cut warn">8–11 · At risk of malnutrition</span>
+          <span class="cut danger">0–7 · Malnourished</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pni">
+  <div class="wrap">
+    <span class="sec-num">03 — Laboratory-based index</span>
+    <h2>PNI <em>· Prognostic Nutritional Index</em></h2>
+    <p class="intro">An index described by Onodera et al. (1984), based solely on two laboratory parameters: serum albumin and total lymphocyte count. Originally designed to predict the risk of postoperative complications in gastrointestinal surgery, it is now widely used as a nutritional screening tool across various clinical settings.</p>
+
+    <div class="tool">
+      <div class="tool-head">
+        <div>
+          <div class="tool-name">Formula</div>
+          <div class="tool-sub">2 laboratory parameters</div>
+        </div>
+        <div class="tool-tag">PNI</div>
+      </div>
+
+      <div class="tool-formula">
+        <span class="label-line">Calculation</span>
+        PNI = <b>Albumin (g/L)</b> + 0.005 × <b>Total lymphocytes (/µL)</b>
+      </div>
+
+      <ul class="params-list">
+        <li><b>Serum albumin</b>Expressed in g/L (not g/dL).</li>
+        <li><b>Total lymphocytes</b>Absolute count in lymphocytes per microliter of blood.</li>
+      </ul>
+
+      <div class="interp-block">
+        <span class="label-line">Interpretation</span>
+        <div class="tool-cuts">
+          <span class="cut ok">≥ 50 · Normal</span>
+          <span class="cut danger">&lt; 50 · Mild malnutrition</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gnri">
+  <div class="wrap">
+    <span class="sec-num">04 — Geriatric index</span>
+    <h2>GNRI <em>· Geriatric Nutritional Risk Index</em></h2>
+    <p class="intro">An adaptation of Buzby's NRI (Bouillanne et al., 2005) specifically designed for the population aged ≥65 years. It replaces "usual weight" — frequently unknown in older adults — with the <strong>ideal weight according to the Lorentz formula</strong>. It has been validated to predict morbidity and mortality from infections and pressure ulcers in hospitalized patients.</p>
+
+    <div class="tool">
+      <div class="tool-head">
+        <div>
+          <div class="tool-name">Main formula</div>
+          <div class="tool-sub">Albumin + weight/ideal weight ratio</div>
+        </div>
+        <div class="tool-tag">GNRI</div>
+      </div>
+
+      <div class="tool-formula">
+        <span class="label-line">Calculation</span>
+        GNRI = [1.489 × <b>Albumin (g/L)</b>] + [41.7 × (<b>Actual weight / Weight<sub>Lorentz</sub></b>)]
+      </div>
+      <p class="small" style="margin:6px 0 18px">If actual weight exceeds ideal weight, the ratio is set to 1.</p>
+
+      <h3 style="margin-top:8px">Ideal weight calculation — Lorentz formula</h3>
+      <div class="tool-formula">
+        <span class="label-line">Men</span>
+        Weight<sub>Lorentz</sub> = Height − 100 − [(Height − 150) / 4]
+      </div>
+      <div class="tool-formula">
+        <span class="label-line">Women</span>
+        Weight<sub>Lorentz</sub> = Height − 100 − [(Height − 150) / 2.5]
+      </div>
+      <p class="small" style="margin:6px 0 18px">Height expressed in cm. When standing height cannot be measured, it is estimated from <em>knee height</em> using the Chumlea equations.</p>
+
+      <h3 style="margin-top:8px">Height estimation — Chumlea equations</h3>
+      <div class="tool-formula">
+        <span class="label-line">Men</span>
+        Height (cm) = [2.02 × <b>Knee height (cm)</b>] − [0.04 × age] + 64.19
+      </div>
+      <div class="tool-formula">
+        <span class="label-line">Women</span>
+        Height (cm) = [1.83 × <b>Knee height (cm)</b>] − [0.24 × age] + 84.88
+      </div>
+
+      <div class="interp-block">
+        <span class="label-line">Interpretation · Nutritional risk levels</span>
+        <div class="tool-cuts">
+          <span class="cut ok">&gt; 98 · No risk</span>
+          <span class="cut warn">92–98 · Low risk</span>
+          <span class="cut warn">82 to &lt;92 · Moderate risk</span>
+          <span class="cut danger">&lt; 82 · Major risk</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="conut">
+  <div class="wrap">
+    <span class="sec-num">05 — Scoring system</span>
+    <h2>CONUT <em>· Controlling Nutritional Status</em></h2>
+    <p class="intro">A scoring system developed by Ulíbarri et al. (2005) at the Hospital Universitario de la Princesa. It combines three routine laboratory parameters and was designed for <strong>automated</strong> screening of all hospitalized patients with available laboratory data.</p>
+
+    <div class="tool">
+      <div class="tool-head">
+        <div>
+          <div class="tool-name">Scoring system</div>
+          <div class="tool-sub">3 parameters · total score 0–12</div>
+        </div>
+        <div class="tool-tag">CONUT</div>
+      </div>
+
+      <p style="margin-bottom:14px">Each parameter is assigned a score according to the degree of impairment. <strong>Albumin is weighted twice as much</strong> (0–6 points) compared to cholesterol and lymphocytes (0–3 points each), as it is considered the most robust indicator of nutritional status.</p>
+
+      <div class="tbl-wrap">
+        <div class="tbl-head">Score assignment per parameter</div>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Normal</th>
+                <th>Mild deficit</th>
+                <th>Moderate deficit</th>
+                <th>Severe deficit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Albumin (g/dL)</td>
+                <td class="num">3.5–4.5<span class="pts">→ 0 pts</span></td>
+                <td class="num">3.0–3.49<span class="pts">→ 2 pts</span></td>
+                <td class="num">2.5–2.9<span class="pts">→ 4 pts</span></td>
+                <td class="num">&lt;2.5<span class="pts">→ 6 pts</span></td>
+              </tr>
+              <tr>
+                <td>Total lymphocytes (/mL)</td>
+                <td class="num">&gt;1600<span class="pts">→ 0 pts</span></td>
+                <td class="num">1200–1599<span class="pts">→ 1 pt</span></td>
+                <td class="num">800–1199<span class="pts">→ 2 pts</span></td>
+                <td class="num">&lt;800<span class="pts">→ 3 pts</span></td>
+              </tr>
+              <tr>
+                <td>Total cholesterol (mg/dL)</td>
+                <td class="num">&gt;180<span class="pts">→ 0 pts</span></td>
+                <td class="num">140–180<span class="pts">→ 1 pt</span></td>
+                <td class="num">100–139<span class="pts">→ 2 pts</span></td>
+                <td class="num">&lt;100<span class="pts">→ 3 pts</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="interp-block">
+        <span class="label-line">Interpretation of total score</span>
+        <div class="tool-cuts">
+          <span class="cut ok">0–1 · Normal status</span>
+          <span class="cut warn">2–4 · Mild undernutrition</span>
+          <span class="cut danger">5–8 · Moderate undernutrition</span>
+          <span class="cut danger">9–12 · Severe undernutrition</span>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px">Meaning of each parameter</h3>
+      <ul class="params-list">
+        <li><b>Serum albumin</b>Indicator of visceral protein reserves.</li>
+        <li><b>Total cholesterol</b>Marker of caloric depletion.</li>
+        <li><b>Total lymphocytes</b>Reflects the loss of immune defenses associated with undernutrition.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <span class="sec-num">06 — Comparison</span>
+    <h2>The four tools <em>at a glance</em></h2>
+    <p class="intro">Each tool was developed in a distinct clinical context and captures different dimensions of nutritional status.</p>
+
+    <div class="tbl-wrap">
+      <div class="tbl-head">Differential characteristics</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>MNA-SF</th>
+              <th>PNI</th>
+              <th>GNRI</th>
+              <th>CONUT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Year / author</td>
+              <td>2001 · Rubenstein</td>
+              <td>1984 · Onodera</td>
+              <td>2005 · Bouillanne</td>
+              <td>2005 · Ulíbarri</td>
+            </tr>
+            <tr>
+              <td>Original target population</td>
+              <td>Geriatric ≥65y</td>
+              <td>GI surgery</td>
+              <td>Hospitalized geriatric</td>
+              <td>Hospitalized adult</td>
+            </tr>
+            <tr>
+              <td>Type of data</td>
+              <td>Clinical</td>
+              <td>Laboratory</td>
+              <td>Mixed</td>
+              <td>Laboratory</td>
+            </tr>
+            <tr>
+              <td>Requires lab tests</td>
+              <td>No</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Includes albumin</td>
+              <td>No</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Includes weight or BMI</td>
+              <td>Yes (BMI)</td>
+              <td>No</td>
+              <td>Yes (ideal weight)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Includes dietary intake</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Sensitivity to inflammation</td>
+              <td>Low</td>
+              <td>High</td>
+              <td>High</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td>Automatable</td>
+              <td>No</td>
+              <td>Yes</td>
+              <td>Partially</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Output categories</td>
+              <td>3</td>
+              <td>2</td>
+              <td>4</td>
+              <td>4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rule">
+      Albumin-based indices (PNI, GNRI, CONUT) are <strong>sensitive to systemic inflammation</strong>: albumin is a negative acute-phase reactant, so its values reflect both nutritional status and inflammatory activity.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="refs">
+      <strong>References</strong>
+      <p>Cederholm T, et al. <em>GLIM criteria for the diagnosis of malnutrition — A consensus report from the global clinical nutrition community.</em> J Cachexia Sarcopenia Muscle. 2019;10:207–217.</p>
+      <p>Rubenstein LZ, Harker JO, Salva A, Guigoz Y, Vellas B. <em>Screening for undernutrition in geriatric practice: developing the short-form mini-nutritional assessment (MNA-SF).</em> J Gerontol A Biol Sci Med Sci. 2001;56:M366–M372.</p>
+      <p>Onodera T, Goseki N, Kosaki G. <em>Prognostic nutritional index in gastrointestinal surgery of malnourished cancer patients.</em> Nihon Geka Gakkai Zasshi. 1984;85:1001–1005.</p>
+      <p>Bouillanne O, et al. <em>Geriatric Nutritional Risk Index: a new index for evaluating at-risk elderly medical patients.</em> Am J Clin Nutr. 2005;82:777–783.</p>
+      <p>Ulíbarri JI, et al. <em>CONUT: A tool for Controlling Nutritional Status. First validation in a hospital population.</em> Nutr Hosp. 2005;20:38–45.</p>
+      <p>Chumlea WC, Roche AF, Steinbaugh ML. <em>Estimating stature from knee height for persons 60 to 90 years of age.</em> J Am Geriatr Soc. 1985;33:116–120.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    });
+  },{threshold:0.08});
+  document.querySelectorAll('section .wrap > *, .glim-flow, .crit-card, .tool, .tbl-wrap').forEach(el=>{
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
